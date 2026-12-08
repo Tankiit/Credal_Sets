@@ -1,0 +1,16 @@
+source_id,start,end,anchor,word_a,word_b,aspect,polarity,family
+2179,67,76,attentive,attentive,friendly,service,pos,attentive-friendly
+2137,98,106,friendly,friendly,attentive,service,pos,attentive-friendly
+2142,34,43,attentive,attentive,friendly,service,pos,attentive-friendly
+2274,0,13,Disappointing,mediocre,disappointing,food,neg,mediocre-disappointing
+2067,114,127,disappointing,disappointing,mediocre,food,neg,mediocre-disappointing
+2255,14,27,disappointing,mediocre,disappointing,food,neg,mediocre-disappointing
+2110,0,13,Disappointing,bland,disappointing,food,neg,bland-disappointing
+2176,13,21,terrible,disappointing,bland,food,neg,bland-disappointing
+2149,5,18,disappointing,bland,disappointing,food,neg,bland-disappointing
+2240,5,9,rude,rude,inattentive,service,neg,rude-inattentive
+2079,85,89,rude,inattentive,rude,service,neg,rude-inattentive
+2297,0,8,Terrible,rude,inattentive,service,neg,rude-inattentive
+2193,12,16,good,amazing,fantastic,food,pos,amazing-fantastic
+2059,11,18,AMAZING,fantastic,amazing,food,pos,amazing-fantastic
+2217,96,100,good,amazing,fantastic,food,pos,amazing-fantastic

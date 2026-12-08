@@ -16,6 +16,7 @@ graph TD
     CLI["05_WORKFLOWS_AND_CLI.md<br/>(CLI Commands & Workflows)"]
     CodeMap["06_CODEBASE_MAP.md<br/>(Codebase & Module Reference)"]
     Extensions["07_RESEARCH_EXTENSIONS.md<br/>(Companion Research Modules)"]
+    Lexical["08_LEXICAL_EXPERIMENTS.md<br/>(CEBaB Lexical Pilot + Test)"]
 
     Index --> Theory
     Index --> Arch
@@ -24,6 +25,9 @@ graph TD
     Index --> CLI
     Index --> CodeMap
     Index --> Extensions
+    Index --> Lexical
+
+    Reparam --> Lexical
 
     Theory --> Reparam
     Arch --> Reparam
@@ -45,6 +49,7 @@ graph TD
 | [05_WORKFLOWS_AND_CLI.md](file:///Users/cril/tanmoy/research/Credal_Sets/wiki/05_WORKFLOWS_AND_CLI.md) | **Workflows & Scripts** | `download.py`, `train.py`, `twin.py`, `explain.py`, reference benchmarks |
 | [06_CODEBASE_MAP.md](file:///Users/cril/tanmoy/research/Credal_Sets/wiki/06_CODEBASE_MAP.md) | **Codebase API Reference** | Module tree, file responsibilities, class & function signatures |
 | [07_RESEARCH_EXTENSIONS.md](file:///Users/cril/tanmoy/research/Credal_Sets/wiki/07_RESEARCH_EXTENSIONS.md) | **Companion Research** | `Optimization/`, `Random_Sets/`, `Patch_Uncertainty/`, `Multi_Sets/` |
+| [08_LEXICAL_EXPERIMENTS.md](08_LEXICAL_EXPERIMENTS.md) | **Lexical Interventions** | CEBaB adjective pairs, pilot + held-out test cohorts, DIFFVEC/rank baselines, twin transplant MAE, pending reader votes |
 
 ---
 

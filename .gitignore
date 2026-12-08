@@ -11,3 +11,7 @@ Multi_Sets/
 Optimization/
 Patch_Uncertainty/
 Random_Sets/
+.hf/
+data
+cache
+.hf
