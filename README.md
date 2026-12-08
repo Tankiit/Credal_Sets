@@ -1,5 +1,12 @@
 # Credal Concept Bottleneck Model (Credal CBM) with Token Embeddings
 
+## Decision policy experiments
+
+See [CREDENCE decision policies](credence_decisions/README.md) for a runnable
+comparison of confidence, EU, AU, and joint intervention policies. The extension
+includes sentiment and QA demos, CEBaB checkpoint replay, and a shared JSONL
+format for other tasks.
+
 A fast implementation of Credal Concept Bottleneck Models using token embeddings from transformer models. Supports multiple datasets, model architectures, and concept configurations.
 
 ## [KEY FEATURES] Key Features
