@@ -103,14 +103,14 @@ target/other-aspect transplant estimates, `U` = twin target-aspect estimate.
 always predicting zero (`mean |T|`), and the paired specificity advantage is ≈ 0 with
 intervals straddling zero: on these items, intervening on the named aspect's concept
 coordinates does **not** reproduce the classifier's response to the adjective
-substitution better than the other-aspect control. Twin sensitivity is an order of
-magnitude smaller than the transplant error in the primary cohort (≈ 0.02 vs ≈ 0.12
-stars) and smaller still relative to the stress-test errors: the dominant limitation is
-how well the concept intervention captures the text edit, not the twin
-reparameterization, which demonstrably changes the explanation while leaving predictions
-untouched. (Development pilot on val: base error 0.067, twin 0.074 at mix 2 — the val
-estimand tracked more closely than test, one reason the held-out numbers above are the
-headline.)
+substitution better than the other-aspect control. Twin sensitivity is ~5–7× smaller
+than the transplant error in the primary cohort (≈ 0.02 vs ≈ 0.12 stars) but only ~2×
+smaller in the stress test (≈ 0.07 vs ≈ 0.11–0.16): the twin reparameterization
+demonstrably changes the explanation while leaving predictions untouched, yet on these
+items the dominant limitation is how well the concept intervention captures the text
+edit, and the stress test doubles the twin share of that error. (Development pilot on
+val: base error 0.067, twin 0.074 at mix 2 — the val estimand tracked more closely than
+test, one reason the held-out numbers above are the headline.)
 
 ### 4.2 Agreement with published adjective orderings (primary, 21 covered items)
 

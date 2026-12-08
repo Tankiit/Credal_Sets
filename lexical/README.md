@@ -1,10 +1,10 @@
 # Lexical interventions in prediction-equivalent CEBaB classifiers
 
-Unzip this package into the root of Tankiit/Credal_Sets at commit
-`54688da626dfddd6c6b346782e37edbdb0e55604` (branch `arr_october`).
-It adds the `lexical` Python package. Run all commands from the repository root.
-The included `lexical_pilot` directory contains the outputs already computed.
-The three unfilled CSV forms there are ready for independent readers.
+This package lives at the repository root of the `arr_october` branch (committed).
+Run all commands from the repository root. `lexical_pilot/` holds the validation
+outputs; the held-out test cohorts and their results are in `lexical/test.csv`,
+`lexical/test_families.csv`, `test-work/`, and `test-families-work/` (see
+`wiki/08_LEXICAL_EXPERIMENTS.md`). The unfilled reader CSVs are optional.
 
 ## Data and setup
 
@@ -190,6 +190,12 @@ Development calibration froze the report tie tolerance at 1e-6: on the pilot,
 the smallest nonzero directional scores are |full| = 0.0014 expected stars,
 |aspect_score| = 0.0016 and |diffvec| = 0.0058, so the default tolerance only
 ties exact numerical zeros.
+
+`lexical.natural` (paused, data not shipped) builds the follow-up cohort of
+human-authored single-adjective CEBaB edits: a fixed, documented filter over the
+directional test edits, with per-endpoint polarity annotations so reversals keep
+a nonzero median overwrite contrast. Its frozen selection criteria and
+extension lexicon are documented in the module.
 
 ## Reproducibility
 

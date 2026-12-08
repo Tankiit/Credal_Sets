@@ -23,8 +23,16 @@ def endpoint_polarities(items):
     Natural edits carry each CEBaB record's own annotation as polarity_a /
     polarity_b, so a polarity reversal keeps a nonzero median contrast.
     """
-    a = [r.get("polarity_a", r["polarity"]) for r in items]
-    b = [r.get("polarity_b", r["polarity"]) for r in items]
+    a, b = [], []
+    for r in items:
+        has_a, has_b = "polarity_a" in r, "polarity_b" in r
+        if has_a != has_b:
+            raise ValueError(
+                f"Item {r.get('item_id', '?')}: specify both or neither of "
+                "polarity_a/polarity_b"
+            )
+        a.append(r["polarity_a"] if has_a else r["polarity"])
+        b.append(r["polarity_b"] if has_b else r["polarity"])
     return a, b
 
 
@@ -55,8 +63,9 @@ def evaluate(model, xa, xb, target, other, labels):
         logits = model.head(masked_state(z, end, mask))
         deltas[method] = logits - base
         effects[method] = rating(logits) - rating(base)
-    # Both endpoints have the same polar annotation. Compare their overwrites
-    # on the very same source (a single overwrite against base is a different estimand).
+    # Compare each endpoint's own polarity overwrite on the very same source:
+    # they coincide for constructed pairs and differ for natural reversals (a
+    # single overwrite against base is a different estimand).
     ma = model(xa, labels[0], target)["logits"]
     mb = model(xa, labels[1], target)["logits"]
     effects["median"] = rating(mb) - rating(ma)

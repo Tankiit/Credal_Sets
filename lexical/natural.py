@@ -1,23 +1,25 @@
 """Human-authored single-adjective CEBaB edits: fixed filter, funnel, item rows.
 
-Main-experiment cohort per the revised protocol: twin interventions on natural
-edits, referenced against the classifier's observed full-text effect. The filter
-below is applied before any model outcome is computed, and every stage's count
-is reported. Pairs keep the original and edited texts intact; per-endpoint
-aspect polarity comes from each CEBaB record's own annotation so that polarity
-reversals (good -> bad) receive a nonzero median overwrite contrast.
+Expansion cohort (data not shipped; see the freeze note below): twin
+interventions on natural edits, referenced against the classifier's observed
+full-text effect. The filter is applied before any model outcome is computed,
+and every stage's count is reported. Pairs keep the original and edited texts
+intact; per-endpoint aspect polarity comes from each CEBaB record's own
+annotation so that polarity reversals (good -> bad) receive a nonzero median
+overwrite contrast. Self-contained: the token diff and seed lexicons are
+vendored from the lexical_offsets line of work so this module imports nothing
+outside the committed tree.
 """
 
 import argparse
+import difflib
 import hashlib
 import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from lexical_offsets.common import SEED_NEG, SEED_POS
-from lexical_offsets.common import diff_texts
-from lexical_offsets.pairs import load_cebab_pairs
+from concept_datasets import load_split
 from .baselines import SCALES
 from .items import read_jsonl, write_jsonl
 
@@ -47,6 +49,81 @@ CONCEPT_NAMES = [
 # Words never used as evaluation endpoints by lexical.baselines (its DIFFVEC
 # seeds); same-polarity rows overlapping these cannot enter the baselines run.
 DIFFVEC_SEEDS = {"pretty", "gorgeous"}
+# Vendored from the lexical_offsets line of work (common.py): restaurant-review
+# evaluative-adjective seed lists and the token-level diff used for edit
+# structure. Kept verbatim so the funnel applies the same criteria.
+SEED_POS = {
+    "good", "great", "excellent", "amazing", "awesome", "fantastic", "wonderful",
+    "delicious", "tasty", "friendly", "kind", "polite", "attentive", "helpful",
+    "nice", "lovely", "beautiful", "pleasant", "perfect", "superb", "outstanding",
+    "impressive", "enjoyable", "fun", "happy", "glad", "satisfied", "satisfying",
+    "fresh", "clean", "quiet", "fast", "quick", "reasonable", "affordable",
+    "generous", "authentic", "best", "better", "favorite", "favourite", "solid",
+    "decent", "fine", "okay", "ok", "recommend", "recommended", "worth", "superior",
+    "brilliant", "charming", "cozy", "romantic", "welcoming", "responsive",
+    "knowledgeable", "professional", "accommodating", "tender", "juicy", "rich",
+    "flavorful", "flavourful", "seasoned", "crispy", "warm", "comfortable",
+}
+SEED_NEG = {
+    "bad", "terrible", "awful", "horrible", "poor", "worst", "worse", "disgusting",
+    "inedible", "bland", "tasteless", "rude", "impolite", "unfriendly", "slow",
+    "noisy", "loud", "dirty", "filthy", "unpleasant", "disappointing",
+    "disappointed", "mediocre", "average", "boring", "dull", "confusing",
+    "overpriced", "expensive", "cold", "stale", "soggy", "greasy", "burnt",
+    "undercooked", "overcooked", "sour", "bitter", "salty", "unfriendly",
+    "unhelpful", "inattentive", "unprofessional", "uncomfortable", "ugly",
+    "unfortunate", "sad", "angry", "upset", "annoying", "frustrating", "meh",
+    "lacking", "underwhelming", "underwhelmed", "forgettable", "predictable",
+    "generic", "cheap", "cramped", "chaotic", "hectic", "unbearable", "worst",
+    "sluggish", "silent", "deafening", "grumpy", "surly", "stale",
+    "nasty", "gross", "yuck", "sucks", "sucked", "hate", "hated", "avoid",
+}
+TOKEN_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?|[^\w\s]")
+
+
+def tokenize_with_spans(text):
+    return [(m.group(0), m.start(), m.end()) for m in TOKEN_RE.finditer(text)]
+
+
+@dataclass(frozen=True)
+class DiffOp:
+    tag: str
+    old_tokens: tuple
+    new_tokens: tuple
+    old_span: tuple
+    new_span: tuple
+
+
+def diff_texts(old, new):
+    """Token-level diff with character spans, case-insensitive matching."""
+    a = tokenize_with_spans(old)
+    b = tokenize_with_spans(new)
+    al = [t[0].lower() for t in a]
+    bl = [t[0].lower() for t in b]
+    sm = difflib.SequenceMatcher(None, al, bl, autojunk=False)
+    ops = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        old_span = (a[i1][1], a[i2 - 1][2]) if i1 < i2 else (
+            a[i1][1] if i1 < len(a) else len(old)
+        ,) * 2
+        new_span = (b[j1][1], b[j2 - 1][2]) if j1 < j2 else (
+            b[j1][1] if j1 < len(b) else len(new)
+        ,) * 2
+        ops.append(
+            DiffOp(
+                tag=tag,
+                old_tokens=tuple(al[i1:i2]),
+                new_tokens=tuple(bl[j1:j2]),
+                old_span=old_span,
+                new_span=new_span,
+            )
+        )
+    return ops
+
+
+ASPECTS = ("food", "service", "ambiance", "noise")
 
 
 @dataclass(frozen=True)
@@ -64,23 +141,43 @@ class NaturalPair:
 
 
 def load_directional_pairs(split="test"):
-    """Directional test edits: any of the 4 aspects, goal Positive/Negative."""
-    return [
-        NaturalPair(
-            edit_id=str(p.edit_id),
-            original_id=str(p.original_id),
-            aspect=p.aspect,
-            goal=p.goal,
-            original_text=p.original_text,
-            edited_text=p.edited_text,
-            original_label=p.original_label,
-            edited_label=p.edited_label,
-            original_concepts=list(p.original_concepts or []),
-            edited_concepts=list(p.edited_concepts or []),
-        )
-        for p in load_cebab_pairs((split,))
-        if p.goal in {"Positive", "Negative"}
-    ]
+    """Directional edits: any of the 4 aspects, goal Positive/Negative.
+
+    Same pairing criteria as the parent workspace's cebab_edits.load_edit_pairs
+    and lexical_offsets.pairs.load_cebab_pairs: one original per original_id
+    group; edit rows with edit_type naming an aspect and a directional goal.
+    """
+    records = load_split("cebab", split)
+    groups = {}
+    for index, record in enumerate(records):
+        groups.setdefault(str(record["info"]["original_id"]), []).append((index, record))
+    pairs = []
+    for original_id, group in groups.items():
+        originals = [(i, r) for i, r in group if r["info"]["is_original"]]
+        if len(originals) != 1:
+            continue
+        oi, original = originals[0]
+        for ei, edited in group:
+            if ei == oi or edited["info"]["is_original"]:
+                continue
+            aspect, goal = edited["info"]["edit_type"], edited["info"]["edit_goal"]
+            if aspect not in ASPECTS or goal not in {"Positive", "Negative"}:
+                continue
+            pairs.append(
+                NaturalPair(
+                    edit_id=str(edited["info"]["id"]),
+                    original_id=original_id,
+                    aspect=aspect,
+                    goal=goal,
+                    original_text=original["text"],
+                    edited_text=edited["text"],
+                    original_label=int(original["label"]),
+                    edited_label=int(edited["label"]),
+                    original_concepts=list(original["concepts"]),
+                    edited_concepts=list(edited["concepts"]),
+                )
+            )
+    return pairs
 
 
 def load_adjective_lexicon(scales_root):
@@ -116,7 +213,7 @@ def endpoint_polarity(concepts, aspect):
     return None
 
 
-def funnel_pair(candidate, lexicon, scales, exclude_sources):
+def funnel_pair(candidate, lexicon, scales, exclude_sources, split="test"):
     """Run one candidate through the fixed filter; return stage + item row.
 
     Stages, in order: excluded_source, single_token, adjective_endpoints,
@@ -178,7 +275,7 @@ def funnel_pair(candidate, lexicon, scales, exclude_sources):
         word_b=tgt,
         a=candidate.original_text,
         b=candidate.edited_text,
-        split="test",
+        split=split,
         edit_class=edit_class,
         scale_covered=edit_class == "same_polarity" and len(set(votes.values())) == 1,
         rank_votes=votes,
@@ -193,7 +290,7 @@ def build_cohort(split, lexicon, scales, exclude_sources):
     funnel = Counter()
     rows = []
     for candidate in load_directional_pairs(split):
-        record = funnel_pair(candidate, lexicon, scales, exclude_sources)
+        record = funnel_pair(candidate, lexicon, scales, exclude_sources, split=split)
         funnel[record["stage"] or "eligible"] += 1
         if record["item"] is not None:
             rows.append(record["item"])

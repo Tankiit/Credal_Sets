@@ -32,6 +32,12 @@ class EndpointPolaritiesTest(unittest.TestCase):
         a, b = endpoint_polarities(items)
         self.assertEqual(a, b)
 
+    def test_half_specified_endpoints_raise(self):
+        with self.assertRaises(ValueError):
+            endpoint_polarities([{"aspect": "food", "polarity": "pos", "polarity_a": "pos"}])
+        with self.assertRaises(ValueError):
+            endpoint_polarities([{"aspect": "food", "polarity": "pos", "polarity_b": "neg"}])
+
 
 if __name__ == "__main__":
     unittest.main()
