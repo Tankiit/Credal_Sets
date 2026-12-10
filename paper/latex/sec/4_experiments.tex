@@ -1,0 +1,112 @@
+\section{Experiments}
+
+\subsection{Setup}
+
+Four text datasets are used: CEBaB \cite{abraham2022cebab} (restaurant reviews, four aspects), Civil Comments \cite{borkan2019nuanced} (toxicity), GoEmotions \cite{demszky2020goemotions} (28 emotions) and IMDB-CAD \cite{maas2011learning,tan2023interpreting} (movie reviews with counterfactual rewrites). Each dataset is trained as a CBM with a 16-dimensional residual and as a CEM, with three model seeds per configuration. Twins are drawn with three random seeds, and the strength takes four values. The agreement and the representation diagnostics are computed on the test split of each dataset (1,689 CEBaB rows, 500 IMDB-C rows; Appendix~\ref{app:data}).
+
+\subsection{Same readings, different edits}
+
+On CEBaB, the reference model and its twin agree on 71.6\% of edits at strength 1, so they disagree on 28.4\% (Table~\ref{tab:agreement}). The corresponding disagreement is 16.7\% on Civil Comments, 26.3\% on GoEmotions and 3.2\% on IMDB-CAD. At strength 2 the disagreement rises to 42.2\%, 27.1\%, 43.9\% and 7.9\%. This is the motivation for the rest of the paper: two representations that read the same can respond to the same edit differently.
+
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Dataset & 0.0 & 0.5 & 1.0 & 2.0 & Disagreement at 1.0 \\
+\midrule
+CEBaB & 1.000 & 0.829 & 0.716 & 0.578 & 28.4\% \\
+Civil Comments & 1.000 & 0.919 & 0.833 & 0.729 & 16.7\% \\
+GoEmotions & 1.000 & 0.852 & 0.737 & 0.561 & 26.3\% \\
+IMDB-CAD & 1.000 & 0.984 & 0.968 & 0.921 & 3.2\% \\
+CEM (all four) & 1.000 & 1.000 & 1.000 & 1.000 & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\caption{Edit agreement between a reference model and its twin, by dataset and strength. CBM with a 16-dimensional residual, mean over the tier-0 sweep (three model seeds, three twin seeds). CEM rows are identical at every strength.}
+\label{tab:agreement}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_intervention_agreement.pdf}
+\caption{Pair disagreement grows with the strength. CEM twins, whose consumer reads only the readings, agree at every strength.}
+\label{fig:agreement}
+\end{figure}
+
+The CEM row is the consumer boundary. A CEM's head reads the concept embeddings, and the same transformation acts on both endpoints, so the edit is invariant by construction. In the CBM the head reads the unseen part alongside the readings, and the twin's unseen part contains a copy of the visible information that the edit does not overwrite. That copy is the channel through which the prediction moves. The disagreement is therefore not a property of the probe layer in general; it is a property of consumers that read the unseen part.
+
+\subsection{Real edits: agreement varies}
+
+The human test is sharper, because it asks which of the two behaviorally identical models reproduces the effect of a real edit. The reference models sit between 0.056 and 0.314 in Spearman correlation with the human effect, and the twins range from $-0.005$ to 0.430 (Table~\ref{tab:human}). On model seed 0 the reference is more faithful than any of its twins; on model seed 1 twin 0 is far more faithful than its reference, 0.419 against 0.056; on model seed 2 the twins bracket the reference on both sides.
+
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Ref.\ model & Ref.\ $\rho$ & Twin $\rho$ (seeds 0, 1, 2) & Disagreements \\
+\midrule
+seed 0 & 0.289 & $-0.005$, 0.210, 0.022 & 264, 197, 158 \\
+seed 1 & 0.056 & 0.419, 0.103, 0.211 & 239, 200, 281 \\
+seed 2 & 0.314 & 0.169, 0.375, 0.430 & 211, 230, 240 \\
+\bottomrule
+\end{tabular}}
+\caption{Spearman correlation between edit effects and the human star effect on 1,002 CEBaB edit pairs, for three reference models and three twins each. The last column gives the number of label-change disagreements out of 1,002.}
+\label{tab:human}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_human_faithfulness.pdf}
+\caption{Behaviorally identical twins differ in how well their edit effects agree with human judgments, in both directions. Diamonds are reference models, dots are twins.}
+\label{fig:human}
+\end{figure}
+
+Two readings follow. First, agreement is not stable across twins: the same reference model produces explanations that agree with human judgments at 0.43 or at $-0.005$ depending on the twin seed. Second, agreement is not stable across training seeds either: the reference models themselves range from 0.056 to 0.314. A paper that reports one model and one edit table is reporting one draw from both distributions.
+
+The label-change disagreements make the same point in the units of the task. Across the nine pairs, the reference and the twin disagree on whether the edit changes the predicted label in 158 to 281 of 1,002 pairs, which is 15.8\% to 28.0\%. The mean absolute difference in expected rating between the two is 0.172 to 0.335 points on the 1 to 5 scale.
+
+\subsection{What the probes miss}
+
+The unseen part is not a dead parameter. On the 1,412 CEBaB edits, 50.5\% of the absolute task effect lies in the kernel of the aspect probe, and 29.8\% lies in the kernel of the full 8-aspect probe (Table~\ref{tab:kernel}). The share is probe-relative: across 30 reasonable probe configurations the full-probe share ranges from 21.6\% to 74.9\%, and the aspect share from 38.4\% to 84.1\%. The aspect kernel is the meaningful one for lexical content, because it correlates with the human star change at $\rho = 0.503$ while the full-probe kernel anti-correlates at $-0.363$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Edit type & $n$ & Aspect share & Full share \\
+\midrule
+Insert & 405 & 0.595 & 0.331 \\
+Delete & 322 & 0.512 & 0.388 \\
+Negation (structural) & 194 & 0.480 & 0.284 \\
+Substitute phrase & 187 & 0.433 & 0.227 \\
+Antonym & 62 & 0.325 & 0.154 \\
+Substitute word & 42 & 0.502 & 0.183 \\
+\midrule
+All & 1,412 & 0.505 & 0.298 \\
+\bottomrule
+\end{tabular}
+\caption{Kernel share by edit type on CEBaB (1,412 edits). The aspect probe keeps the two coordinates of the edited aspect; the full probe keeps all eight aspects.}
+\label{tab:kernel}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_context_transplant.pdf}
+\caption{The unseen part of a lexical edit is set by the carrier. Kernel offsets for good to bad in 160 reviews are colored by task effect, and the matched control shows that the raw antonym excess is mostly an effect-size difference.}
+\label{fig:context}
+\end{figure}
+
+The share is calibrated against offsets that are not human edits. The aspect share for human edits is 0.505, below a random direction of the same norm (0.695), a human no-op edit (0.546) and a norm-matched cross-review baseline (0.528). The probe therefore captures more of a real edit than of a null, and the margin over the cross-review baseline is small, 0.023.
+
+What the probes miss is context-dependent. Replacing \emph{good} with \emph{bad} in 160 reviews produces task effects from $-3.4$ to $+1.1$ rating points, with a standard deviation of 0.87. The aspect-kernel component has a standard deviation of 0.36, and the visible part explains 87\% of the task variance. A static per-edit offset, which is what a single probe edit assumes, has MAE 0.687 against 0.197 for a context-specific prediction, and the context-specific prediction still leaves a kernel residual of 0.270 rating points.
+
+Two further measurements bound the claim. The raw antonym-versus-synonym contrast, a kernel-SD ratio of 3.31, falls to 0.94 when the antonym carriers are restricted to the probe-change range of the synonym edit, so the raw contrast is mostly an effect size. And negation is asymmetric: \emph{not good} is nearly \emph{bad} ($-11.23$ against $-11.68$ probe logits; $-2.56$ against $-2.72$ rating points), while \emph{not bad} is a weaker positive move than \emph{good} ($+7.89$ against $+11.68$; $+1.61$ against $+2.72$), with a matched kernel cosine of 0.796. The asymmetry matches what the negation literature reports for language models \cite{kassner2020negated,hossain2020analysis}. The probes read the coarse polarity flip and under-weight its negated form.
+
+\subsection{Controls and robustness}
+
+At strength 0 the twins agree on every edit, which rules out a bug in the transformation or in the agreement metric. The lexical probe passes its positive control, with sign agreement 86.5\% on the 771 edits that have a human direction and 96.4\% on the 56 antonym edits. Pooling is not the driver of the lexical result: the token-level offset at the edited span aligns with the sentence offset at cosine 0.776, and 98\% of edits exceed 0.5. The task-level kernel pattern replicates on CAD-IMDb \cite{kaushik2020counterfactual,tan2023interpreting}, 24.5\% on 2,432 pairs, with a transferred 16-aspect probe.
+
+The two lines of evidence agree on the size of the unseen part. In the lexical experiment, the twin reparameterization moves the transplant estimate by 0.018 to 0.074 rating points, while the error of the transplant against the observed text effect is 0.116 to 0.157. The movement induced by the representation is smaller than the faithfulness gap by a factor of two to seven. That is the quantitative version of the paper's thesis: the representation moves the explanation, and the text moves it more.

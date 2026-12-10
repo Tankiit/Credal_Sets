@@ -1,0 +1,78 @@
+\section{Probe Readings and Edit Effects}
+
+\subsection{Probes and the unseen part}
+
+A probe is a linear readout of a representation \cite{belinkov2022probing,alain2017understanding}. We encode a text $x$ as $h(x) \in \mathbb{R}^{d}$ with a frozen sentence encoder \cite{reimers2019sentence,song2020mpnet}, and a probe is a matrix $W \in \mathbb{R}^{K \times d}$ with readings $p = \sigma(Wh(x) + b)$. The probe supervises $K$ binary aspects, and its readings are what a downstream consumer can observe.
+
+An edit gives an offset $d$ between the representations of the original and edited texts. The row space of $W$ is the part of the offset the probes see, and its orthogonal complement is the part they miss. With $P = W^\top (WW^\top)^{+} W$, the offset splits as $d = d_{\text{vis}} + d_{\text{ker}}$, with $d_{\text{vis}} = Pd$ and $d_{\text{ker}} = (I-P)d$. A consumer is any map that reads the readings and, in general, some coordinates of the representation. The question of this paper is what such a consumer can infer about the edit from the readings alone.
+
+\subsection{Consumers of probe readings}
+
+A concept model is a probe setup with a consumer on top. In a CBM \cite{koh2020concept}, the concept layer is a linear readout of an internal representation, $s = W_s \phi(h(x)) + b_s$, where $\phi$ is the model's trained trunk; the task head is linear in the state $z = [s; \rho]$, with $\rho$ a residual that the concept loss does not constrain. A CEM \cite{zarlenga2022concept} represents each concept by a pair of embeddings, scores them, and lets the head read the embeddings themselves.
+
+The correspondence to a probe is structural rather than an identity of weights. The CBM's readout is linear on the trunk, while the lexical probes of Section~\ref{sec:kernel} are linear on the encoder; they share the readout structure, not their parameters. What carries over is what the argument uses: the readout is linear, and the consumer may read coordinates that the readout ignores.
+
+Our construction maps the internal state with an affine map,
+\begin{equation}
+g(s, \rho) = (s, A\rho + Ms + t),
+\end{equation}
+with $A$ invertible, and compensates the consumer with its inverse, $E' = g \circ E$ and $H' = H \circ g^{-1}$. For every input,
+\begin{equation}
+\begin{aligned}
+H'(E'(h(x))) &= H\left(g^{-1}\left(g(E(h(x)))\right)\right) \\
+&= H(E(h(x))),
+\end{aligned}
+\end{equation}
+so every reading and every prediction is unchanged while the internal state moves. The map leaves $s$ untouched and copies it into the unseen coordinates through $M$; we write $M = \mu M_0$ with a fixed direction $M_0$ and a strength $\mu$. With $\mu = 0$ the pair is related by a rotation and shift of the unseen part, and a probe edit gives the same prediction in both. With $\mu > 0$ the unseen part contains a transformed copy of the original readings, and an edit leaves that copy unchanged. We call two such representations twins, and the proofs are in Appendix~\ref{app:proofs}.
+
+Two properties matter. First, the construction is exact: readings and predictions agree with the reference model to floating-point precision (maximum logit difference $9.2\times10^{-5}$, maximum reading difference $2.1\times10^{-6}$ across our sweep). Second, the internal state is not preserved: linear CKA \cite{kornblith2019similarity,soares2026scalable} between the reference and twin states falls to $0.907$ on CEBaB at strength 1, and to $0.795$ at strength 2, while the outputs stay identical.
+
+What plays the role of the unseen part depends on the consumer. In a CBM with a residual head, the consumer reads the residual that the readout ignores, so an edit can leave a stale copy there. In a CEM the consumer reads the concept embeddings themselves, including the directions the scoring layer ignores, so there is no separate unread channel that an edit can leave stale; a score-preserving transformation is cancelled on both endpoints. That is why the CEM row of Table~\ref{tab:agreement} is flat at every strength.
+
+Figure~\ref{fig:schematic} shows the construction on one CEBaB review. Both models read the original review, and the human edit supplies the food reading that drives the edit, while each model's unseen part stays fixed. The reference model's expected rating increases and its predicted class changes; the twin's expected rating decreases slightly and its predicted class stays the same.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_schematic.pdf}
+\caption{Same readings, different responses to an edit. Both models read the original review. Annotations from its human-edited version determine the food reading, while the other readings and each model's own unseen part remain fixed. The reference model's expected rating increases and its predicted class changes; the twin's expected rating decreases slightly and its predicted class stays the same. The twin's unseen part keeps the original readings, which the edit does not reach. The example is CEBaB original\_id 2211, edit 2211000002, model seed 0, twin seed 0.}
+\label{fig:schematic}
+\end{figure*}
+
+\subsection{The gap}
+
+\begin{proposition}[Intervention gap]
+For the twin, the edited logits differ from the reference by
+\begin{equation}
+\begin{aligned}
+D_{S,v}(x) &= H'\left(I_{S,v}(g(z(x)))\right)-H\left(I_{S,v}(z(x))\right) \\
+&= W_\rho A^{-1} M_{:,S}\left(s_S(x)-v\right).
+\end{aligned}
+\end{equation}
+\end{proposition}
+The gap vanishes for every input and every replacement $v$ if and only if $W_\rho A^{-1} M_{:,S} = 0$. The intuition is the stale copy: the twin's unseen part retains $Ms$ from the original readings, the compensated consumer cancels it before the edit, and the edit leaves it unchanged. The gap depends on whether the consumer reads the retained contribution. The statement characterizes equality of logits; class predictions can still agree when the logits differ. A proof is in Appendix~\ref{app:proofs}.
+
+\subsection{Restoring a reference edit}
+\label{sec:residual-update}
+
+Transforming the edit together with the state, $I^{(g)}_{S,v} = g \circ I_{S,v} \circ g^{-1}$, replaces $s_S$ with $v$ and updates the unseen part,
+\begin{equation}
+\rho' \leftarrow \rho' + M_{:,S}(v-s_S),
+\end{equation}
+using the pre-edit value of $s_S$. The updated twin reproduces the chosen reference edit exactly. It restores the reference model's output, and with it whatever agreement that reference has with the text. Agreement across representations and faithfulness to the text remain different requirements.
+
+\subsection{Real edits}
+
+Human-edited pairs give the ground truth for what an edit should do. We use 1,002 CEBaB test pairs \cite{abraham2022cebab}. Each pair records an original review, an edited review, the aspect that the human edit targets, the human star labels of both texts, and the human effect, the difference between the two labels. The model's edit effect is computed on the original text: the two readings of the edited aspect are set to the annotations of the edited review, and the expected rating change is the effect. We repeat that computation for the twin. Agreement is the Spearman correlation between the edit effects and the human effects over the 1,002 pairs. This is agreement with human judgments, not the classifier's response to the edited text, which twins share by construction.
+
+\subsection{What the probes miss}
+\label{sec:kernel}
+
+The unseen part is not empty, and its content is measurable. For a linear consumer $u$, the task effect of an offset splits exactly, $u\cdot d = u\cdot d_{\text{vis}} + u\cdot d_{\text{ker}}$. The share carried by the unseen part is
+\begin{equation}
+s = \frac{|u\cdot d_{\text{ker}}|}{|u\cdot d_{\text{vis}}| + |u\cdot d_{\text{ker}}|}.
+\end{equation}
+The aspect probe keeps the two coordinates of the edited aspect and defines $P$ on its row space; the full probe keeps all eight aspects. The share is calibrated against non-edit offsets and checked over 30 probe configurations, and the probe passes a positive control: its change has the same sign as the human rating change in 86.5\% of the 771 edits that have a direction. The transplant experiment separates the substitution from the carrier: 14 source adjectives, each with an antonym and a near-synonym, are applied to every CEBaB review that contains the source, giving 1,644 transplants. The same substitution in different reviews then yields a range of task effects, which is the quantity a probe edit would have to reproduce.
+
+\subsection{Controls}
+
+The design has controls in both directions. At strength 0 the pair is related by a rotation and shift of the unseen part, so every edit must agree, and every edit does. The positive control for the lexical audit is the probe's sign agreement with the human change. The negative controls are a random direction of the same norm, a human no-op edit, and a cross-review non-edit. Together they separate a real effect from a geometry artefact.

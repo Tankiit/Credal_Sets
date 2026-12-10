@@ -1,0 +1,11 @@
+\section*{Limitations}
+
+The construction covers CBM and CEM consumers on four English text datasets, with three model seeds and three twin seeds. The disagreement rates are averages over that grid, and a different head, a deeper residual, or a non-linear head could change the boundary. In particular, the CEM invariance is a property of the consumers tested, not a theorem about probe readings in general.
+
+The human analysis uses CEBaB, the only dataset here with human edit effects. The reference-model correlations themselves vary from 0.056 to 0.314 across seeds, so the comparison between a model and its twin is noisy at the level of a single pair. The nine pairs bound the variation; they do not estimate a population effect. The measure is agreement with human ratings, not agreement with the classifier's response to edited text, which twins share by construction.
+
+The lexical measurement uses constructed substitutions in observed reviews, and its naturalness is audited automatically rather than by human raters. The kernel share is relative to the probe, with a range of 38.4\% to 84.1\% across configurations. The claims are about the existence, the size and the context dependence of the unseen part, not about a universal percentage.
+
+The residual update is a construction that requires knowing the twin transformation, and it restores the reference edit rather than identifying a semantically correct one. We do not test a learned correction, and the update says nothing about which of two behaviorally equivalent models is closer to the text.
+
+The pre-registered lexical-context test is a negative result with limited power. Its features are surface heuristics, the irrealis category covers 1.1\% of the transplants, and the interval for $\Delta R^2$ includes zero. We report it as a boundary on one explanation, not as evidence that context effects are inexplicable.

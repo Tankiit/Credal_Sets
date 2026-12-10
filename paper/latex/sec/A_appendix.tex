@@ -1,0 +1,32 @@
+\appendix
+
+\section{Data and training}
+\label{app:data}
+
+CEBaB: 1,689 test rows, four aspects, 1,412 valid edit pairs. Civil Comments: toxicity, binary, class-balanced subset. GoEmotions: 28 labels reduced to the label set in the codebase. IMDB-CAD: 2,000 IMDB-C training and 500 test rows with 16 aspects, plus 2,432 CAD pairs. Models: CBM with a 16-dimensional residual and a linear head over $[s; \rho]$; CEM with the embedding head. Three seeds per dataset and consumer, 50 epochs. Twins: rotation 1.0, shift 0.0, strength in $\{0, 0.5, 1, 2\}$, three twin seeds.
+
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Exactness.} By construction, $H'(E'(h(x))) = H(g^{-1}(g(E(h(x))))) = H(E(h(x)))$ for every input, so readings and predictions are unchanged.
+
+\paragraph{Gap.} Let $I_{S,v}$ overwrite $s_S$ with $v$ and hold the rest of $z$ fixed. In the twin, the state after the edit is $g(z)$ with its $S$ coordinates replaced by $v$. Expanding the linear head and using $H' = H \circ g^{-1}$ gives
+\begin{equation}
+D_{S,v}(x) = W_\rho A^{-1} M_{:,S}\left(s_S(x)-v\right).
+\end{equation}
+The gap is zero for all $x$ and $v$ iff $W_\rho A^{-1} M_{:,S}=0$.
+
+\paragraph{Restoring a reference edit.} The transformed edit $g \circ I_{S,v} \circ g^{-1}$ replaces $s_S$ with $v$ and sets the unseen coordinates to $\rho' + M_{:,S}(v-s_S)$, using the pre-edit $s_S$. Substituting into the twin's head and using the compensation gives the reference logits exactly.
+
+\section{Full grids}
+
+Table~\ref{tab:agreement} gives the edit agreement means; standard deviations across seeds are 0.049 (CEBaB, strength 1), 0.091 (Civil Comments, strength 1), 0.031 (GoEmotions, strength 1), 0.009 (IMDB-CAD, strength 1). Table~\ref{tab:human} gives the nine reference--twin pairs; the mean absolute effect gap ranges from 0.172 to 0.335 rating points, and the label-change disagreements from 158 to 281 of 1,002 pairs.
+
+\section{Kernel share and controls}
+
+Non-edit calibration: observed 0.505 (aspect) and 0.298 (full); random direction 0.695 and 0.572; human no-op 0.546 and 0.372; cross-review non-edit 0.528 and 0.307. Probe sensitivity: 30 configurations, full 21.6\% to 74.9\%, aspect 38.4\% to 84.1\%. Positive control: 86.5\% sign agreement on 771 edits with a non-zero human change, 96.4\% on 56 antonyms, no-op median absolute change 1.36 against 2.16. Withheld-probe ablation: leave-one-aspect-out shares 0.303 to 0.374 against 0.298 for the full probe.
+
+\section{Pre-registered lexical-context test}
+\label{app:prereg}
+
+1,594 transplants, 28 substitutions, five-fold cross-validation within substitution. Against length and probe magnitude, four coarse lexical features (negation scope, contrast, irrealis, head-noun category) give $\Delta R^2 = -0.068$ $[-0.186, +0.012]$ for the aspect kernel. The test does not explain the kernel variance, and it is underpowered for rare categories (irrealis 1.1\%).

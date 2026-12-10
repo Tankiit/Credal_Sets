@@ -1,0 +1,20 @@
+{
+  "run": "cebab-cbm-r16-logits-lr0.001-p8-s1",
+  "split": "test",
+  "n_pairs": 1002,
+  "transform": {
+    "invisible_dims": 16,
+    "concept_layer_dim": 24,
+    "rotate": 1.0,
+    "mix": 1.0,
+    "shift": 0.0,
+    "seed": 0,
+    "cond_B": 5.383536388653285
+  },
+  "human_effect_mean": -0.22255489021956087,
+  "model_human_spearman": 0.05551088587680072,
+  "twin_human_spearman": 0.41920280528468523,
+  "mean_abs_twin_model_effect_gap": 0.30369063813291386,
+  "max_abs_twin_model_effect_gap": 2.445767402648926,
+  "label_change_disagreements": 239
+}

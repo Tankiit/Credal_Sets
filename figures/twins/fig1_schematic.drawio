@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="fig1-twins" name="Figure 1">
+    <mxGraphModel dx="620" dy="300" grid="0" gridSize="5" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="620" pageHeight="300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="orig" value="Original review x
+The food was disappointing, very bland.
+Input to both models" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C7CEDB;fontColor=#1F2937;align=left;verticalAlign=top;spacingLeft=5;spacingTop=3;whiteSpace=wrap;fontSize=9.5;" vertex="1" parent="1"><mxGeometry x="20" y="12" width="250" height="58" as="geometry"/></mxCell>
+        <mxCell id="human" value="Human-edited review
+The food was great, very tasty.
+Supplies food annotations" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C7CEDB;fontColor=#1F2937;align=left;verticalAlign=top;spacingLeft=5;spacingTop=3;whiteSpace=wrap;fontSize=9.5;" vertex="1" parent="1"><mxGeometry x="350" y="12" width="250" height="58" as="geometry"/></mxCell>
+        <mxCell id="human_lab" value="human edit" style="text;html=0;align=center;verticalAlign=top;fontSize=7.5;fontColor=#6B7280;whiteSpace=wrap;spacingLeft=1;" vertex="1" parent="1"><mxGeometry x="282" y="22" width="64" height="14" as="geometry"/></mxCell>
+        <mxCell id="banner" value="Same original input: identical concept probabilities and task predictions before the edit" style="rounded=1;arcSize=20;fillColor=#E8EEF9;strokeColor=#C7CEDB;fontColor=#1F2937;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=9.5;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="20" y="84" width="580" height="20" as="geometry"/></mxCell>
+        <mxCell id="row_o" value="" style="rounded=0;fillColor=#F3F7FD;strokeColor=#D6E0F5;" vertex="1" parent="1"><mxGeometry x="20" y="112" width="580" height="62" as="geometry"/></mxCell>
+        <mxCell id="lab_o" value="Original" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#3F5BD8;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="28" y="120" width="62" height="20" as="geometry"/></mxCell>
+        <mxCell id="chip_o1" value="food_pos: on" style="rounded=1;arcSize=25;fillColor=#FFFFFF;strokeColor=#C7CEDB;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=8.5;" vertex="1" parent="1"><mxGeometry x="95" y="118" width="95" height="22" as="geometry"/></mxCell>
+        <mxCell id="chip_o2" value="food_neg: off" style="rounded=1;arcSize=25;fillColor=#FFFFFF;strokeColor=#C7CEDB;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=8.5;" vertex="1" parent="1"><mxGeometry x="195" y="118" width="95" height="22" as="geometry"/></mxCell>
+        <mxCell id="res_o" value="Residual ρ held fixed" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#6B7280;align=center;verticalAlign=middle;fontSize=8.5;" vertex="1" parent="1"><mxGeometry x="95" y="144" width="195" height="20" as="geometry"/></mxCell>
+        <mxCell id="h_o" value="H" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#9AA3B2;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=10.5;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="320" y="124" width="32" height="32" as="geometry"/></mxCell>
+        <mxCell id="rat_o" value="Expected rating
+increases (+0.7)" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#2E7D32;align=center;verticalAlign=middle;fontSize=9.5;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="368" y="118" width="130" height="32" as="geometry"/></mxCell>
+        <mxCell id="cls_o" value="Predicted class
+changes" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#2F5FE0;align=center;verticalAlign=middle;fontSize=9.5;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="508" y="118" width="86" height="32" as="geometry"/></mxCell>
+        <mxCell id="row_t" value="" style="rounded=0;fillColor=#FDF5F0;strokeColor=#F2DACD;" vertex="1" parent="1"><mxGeometry x="20" y="184" width="580" height="62" as="geometry"/></mxCell>
+        <mxCell id="lab_t" value="Twin" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#D97757;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="28" y="192" width="62" height="20" as="geometry"/></mxCell>
+        <mxCell id="chip_t1" value="food_pos: on" style="rounded=1;arcSize=25;fillColor=#FFFFFF;strokeColor=#C7CEDB;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=8.5;" vertex="1" parent="1"><mxGeometry x="95" y="190" width="95" height="22" as="geometry"/></mxCell>
+        <mxCell id="chip_t2" value="food_neg: off" style="rounded=1;arcSize=25;fillColor=#FFFFFF;strokeColor=#C7CEDB;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=8.5;" vertex="1" parent="1"><mxGeometry x="195" y="190" width="95" height="22" as="geometry"/></mxCell>
+        <mxCell id="res_t" value="Residual ρ′ held fixed" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#6B7280;align=center;verticalAlign=middle;fontSize=8.5;" vertex="1" parent="1"><mxGeometry x="95" y="216" width="195" height="20" as="geometry"/></mxCell>
+        <mxCell id="h_t" value="H′" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#9AA3B2;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=10.5;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="320" y="196" width="32" height="32" as="geometry"/></mxCell>
+        <mxCell id="rat_t" value="Expected rating
+decreases slightly (−0.4)" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#C0392B;align=center;verticalAlign=middle;fontSize=9.5;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="368" y="190" width="130" height="32" as="geometry"/></mxCell>
+        <mxCell id="cls_t" value="Predicted class
+stays the same" style="rounded=0;fillColor=none;strokeColor=none;fontColor=#C77A2E;align=center;verticalAlign=middle;fontSize=9.5;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="508" y="190" width="86" height="32" as="geometry"/></mxCell>
+        <mxCell id="note" value="The twin's residual keeps the original concept values; the concept overwrite does not reach it." style="text;html=0;align=left;verticalAlign=top;fontSize=9;fontColor=#6B7280;whiteSpace=wrap;spacingLeft=1;" vertex="1" parent="1"><mxGeometry x="20" y="256" width="580" height="32" as="geometry"/></mxCell>
+        <mxCell id="e0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="orig" target="human"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="chip_o2" target="h_o"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="h_o" target="rat_o"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="rat_o" target="cls_o"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="chip_t2" target="h_t"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="h_t" target="rat_t"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B7280;strokeWidth=1;jumpStyle=arc;" edge="1" parent="1" source="rat_t" target="cls_t"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
