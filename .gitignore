@@ -15,3 +15,8 @@ Random_Sets/
 data
 cache
 .hf
+
+# external dependency clone (see REPRODUCE.md)
+scalar_adjs/
+# intermediate E2 carrier vectors (regenerated)
+results/lexical/e2_vectors/

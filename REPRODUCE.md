@@ -113,3 +113,4 @@ python -m unittest lexical.test_manifest lexical.test_natural lexical.test_scale
 - `natural-work/`: a paused cohort that no claim depends on.
 - `scalar_adjs/`: the published scalar-adjective inventory used only by the intensity-ladder appendix; clone `https://github.com/ainagari/scalar_adjs` and check out `b6c4194285e3fa6324aec0babe17b3c3c65038e1` if you need it.
 - Large per-edit CSVs are tracked (`results/lexical/*.csv`); the 24 files total about 13 MB.
+- `results/lexical/e2_vectors/` (19 MB of carrier vectors) and the `scalar_adjs/` clone (40 MB) are gitignored; both are regenerated or cloned as above.
