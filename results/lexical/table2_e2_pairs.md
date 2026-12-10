@@ -1,0 +1,30 @@
+| source    | target     | kind    |   n |   mean probe Δ |   task SD |   kernel task SD |   probe R² |
+|:----------|:-----------|:--------|----:|---------------:|----------:|-----------------:|-----------:|
+| good      | bad        | antonym | 160 |           3.7  |      0.87 |             0.22 |       0.87 |
+| good      | great      | synonym | 160 |           0.59 |      0.12 |             0.06 |       0.5  |
+| great     | terrible   | antonym | 160 |           5.47 |      1.13 |             0.28 |       0.95 |
+| great     | good       | synonym | 160 |           0.66 |      0.15 |             0.09 |       0.5  |
+| excellent | terrible   | antonym | 113 |           7.18 |      1.1  |             0.4  |       0.97 |
+| excellent | great      | synonym | 113 |           0.4  |      0.07 |             0.04 |       0.19 |
+| poor      | great      | antonym |  54 |           2.69 |      0.59 |             0.24 |       0.93 |
+| poor      | bad        | synonym |  54 |           0.63 |      0.15 |             0.13 |       0.57 |
+| wonderful | terrible   | antonym |  53 |           7.13 |      1.2  |             0.31 |       0.97 |
+| wonderful | great      | synonym |  53 |           0.46 |      0.12 |             0.05 |       0.45 |
+| slow      | fast       | antonym |  50 |           2.3  |      0.62 |             0.35 |       0.93 |
+| slow      | sluggish   | synonym |  50 |           0.92 |      0.1  |             0.12 |       0.03 |
+| loud      | quiet      | antonym |  40 |           3.03 |      0.25 |             0.21 |       0.18 |
+| loud      | noisy      | synonym |  40 |           1.24 |      0.11 |             0.1  |       0.17 |
+| bad       | good       | antonym |  41 |           2.42 |      0.62 |             0.14 |       0.91 |
+| bad       | terrible   | synonym |  41 |           0.74 |      0.21 |             0.11 |       0.72 |
+| delicious | disgusting | antonym |  33 |           6.03 |      1.08 |             0.25 |       0.96 |
+| delicious | tasty      | synonym |  33 |           0.6  |      0.09 |             0.07 |       0.17 |
+| noisy     | quiet      | antonym |  33 |           3.46 |      0.31 |             0.22 |       0.71 |
+| noisy     | loud       | synonym |  33 |           1.5  |      0.12 |             0.07 |       0.42 |
+| friendly  | rude       | antonym |  26 |           3.22 |      0.78 |             0.27 |       0.07 |
+| friendly  | kind       | synonym |  26 |           0.97 |      0.14 |             0.06 |       0.06 |
+| amazing   | horrible   | antonym |  20 |           6.28 |      1.23 |             0.44 |       0.95 |
+| amazing   | great      | synonym |  20 |           0.67 |      0.14 |             0.07 |       0.78 |
+| horrible  | amazing    | antonym |  22 |           3.24 |      0.8  |             0.2  |       0.96 |
+| horrible  | awful      | synonym |  22 |           0.32 |      0.04 |             0.03 |       0.06 |
+| awful     | amazing    | antonym |  17 |           4.13 |      1.24 |             0.25 |       0.97 |
+| awful     | bad        | synonym |  17 |           0.76 |      0.27 |             0.12 |       0.88 |

@@ -1,0 +1,129 @@
+{
+  "n": 140,
+  "status": {
+    "pass": 129,
+    "warn": 11
+  },
+  "roundtrip_ok": 140,
+  "cola_transplant_median": 0.8309925496578217,
+  "cola_drop_median": -0.004142582416534424,
+  "mlm_delta_median": -2.316732347011566,
+  "flags": {
+    "cola_drop": 1,
+    "semantic_outlier": 3,
+    "cola_low": 10
+  },
+  "mlm_2pct_cut": -10.326100469827653,
+  "flagged_rows": [
+    {
+      "pair": "excellent->terrible",
+      "transplanted": "Had the pork belly confit and the steak tartare. Both were terrible.",
+      "cola_transplant": 0.31645578145980835,
+      "delta_cola": -0.4080412983894348,
+      "delta_mlm": -6.677665591239929,
+      "automated_status": "warn",
+      "flags": "cola_drop",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "wonderful->terrible",
+      "transplanted": "We celebrated a birthday and had a terrible time. Waitress was really nice and friendy and even put a candle on our dessert and sang Happy Birthday. Good was great.",
+      "cola_transplant": 0.2634909451007843,
+      "delta_cola": 0.04664115607738495,
+      "delta_mlm": -6.5640928745269775,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "wonderful->great",
+      "transplanted": "We celebrated a birthday and had a great time. Waitress was really nice and friendy and even put a candle on our dessert and sang Happy Birthday. Good was great.",
+      "cola_transplant": 0.22145268321037292,
+      "delta_cola": 0.004602894186973572,
+      "delta_mlm": 3.1313668191432953,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "noisy->quiet",
+      "transplanted": "Before theatre dining very quiet, too much salt used.",
+      "cola_transplant": 0.279631108045578,
+      "delta_cola": -0.10087588429450989,
+      "delta_mlm": -2.783390522003174,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "noisy->loud",
+      "transplanted": "Before theatre dining very loud, too much salt used.",
+      "cola_transplant": 0.15042375028133392,
+      "delta_cola": -0.23008324205875397,
+      "delta_mlm": -0.3557462692260742,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "friendly->rude",
+      "transplanted": "Waiter was not knowedgeable about the selections on the menu. Left there hungary, Price too high for quality and quantity of food. Employees were rude and courteous.",
+      "cola_transplant": 0.29961249232292175,
+      "delta_cola": 0.01924586296081543,
+      "delta_mlm": -5.514883995056152,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "friendly->kind",
+      "transplanted": "Waiter was not knowedgeable about the selections on the menu. Left there hungary, Price too high for quality and quantity of food. Employees were kind and courteous.",
+      "cola_transplant": 0.28076988458633423,
+      "delta_cola": 0.0004032552242279053,
+      "delta_mlm": -1.3900146484375,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "amazing->horrible",
+      "transplanted": "Warm Mushroom Soup and Seared Scallops were horrible! Most memorable service. I will be returning to try the tasting menu.",
+      "cola_transplant": 0.24188947677612305,
+      "delta_cola": -0.04634428024291992,
+      "delta_mlm": -8.740167140960693,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "amazing->great",
+      "transplanted": "Warm Mushroom Soup and Seared Scallops were great! Most memorable service. I will be returning to try the tasting menu.",
+      "cola_transplant": 0.19466902315616608,
+      "delta_cola": -0.09356473386287689,
+      "delta_mlm": -0.5670661926269531,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    },
+    {
+      "pair": "horrible->amazing",
+      "transplanted": "terrible! amazing ambiance, no personality, no warmth, not welcoming, no flavor, food not so good, waiter not too professional! i wont go back and limited food selection.",
+      "cola_transplant": 0.20678022503852844,
+      "delta_cola": 0.009451568126678467,
+      "delta_mlm": -4.226819038391113,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "uncertain"
+    },
+    {
+      "pair": "horrible->awful",
+      "transplanted": "terrible! awful ambiance, no personality, no warmth, not welcoming, no flavor, food not so good, waiter not too professional! i wont go back and limited food selection.",
+      "cola_transplant": 0.19825458526611328,
+      "delta_cola": 0.0009259283542633057,
+      "delta_mlm": -1.9559993743896484,
+      "automated_status": "warn",
+      "flags": "cola_low",
+      "llm_meaning": "yes"
+    }
+  ]
+}

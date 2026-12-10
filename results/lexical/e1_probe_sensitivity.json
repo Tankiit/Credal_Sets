@@ -1,0 +1,278 @@
+{
+  "n_cells": 30,
+  "primary": 0.2983102974285119,
+  "min": 0.21557091868850187,
+  "max": 0.7488050985927655,
+  "rows": [
+    {
+      "concept_train": "originals",
+      "concept_C": 0.1,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.3766852071988637,
+      "concept_auc_test_originals": 0.9232544388797008,
+      "task_spearman_test_originals": 0.8651936587193138
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 0.1,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.3272717427840439,
+      "concept_auc_test_originals": 0.9232544388797008,
+      "task_spearman_test_originals": 0.8864111759655083
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 0.1,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.22730545828342738,
+      "concept_auc_test_originals": 0.9232544388797008,
+      "task_spearman_test_originals": 0.88643888592665
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 0.3,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.37781643303373225,
+      "concept_auc_test_originals": 0.9228230740321717,
+      "task_spearman_test_originals": 0.8651936587193138
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 0.3,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.32100556674305053,
+      "concept_auc_test_originals": 0.9228230740321717,
+      "task_spearman_test_originals": 0.8864111759655083
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 0.3,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.21557091868850187,
+      "concept_auc_test_originals": 0.9228230740321717,
+      "task_spearman_test_originals": 0.88643888592665
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 1.0,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.36880783262088845,
+      "concept_auc_test_originals": 0.9189790914307727,
+      "task_spearman_test_originals": 0.8651936587193138
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 1.0,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.2983102974285119,
+      "concept_auc_test_originals": 0.9189790914307727,
+      "task_spearman_test_originals": 0.8864111759655083
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 1.0,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.3454822216981461,
+      "concept_auc_test_originals": 0.9189790914307727,
+      "task_spearman_test_originals": 0.88643888592665
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 3.0,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.3573746041237588,
+      "concept_auc_test_originals": 0.912282733788792,
+      "task_spearman_test_originals": 0.8651936587193138
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 3.0,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.3182843308111049,
+      "concept_auc_test_originals": 0.912282733788792,
+      "task_spearman_test_originals": 0.8864111759655083
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 3.0,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.5113584364638815,
+      "concept_auc_test_originals": 0.912282733788792,
+      "task_spearman_test_originals": 0.88643888592665
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 10.0,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.36197191746538315,
+      "concept_auc_test_originals": 0.9032534590664936,
+      "task_spearman_test_originals": 0.8651936587193138
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 10.0,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.42215252603753906,
+      "concept_auc_test_originals": 0.9032534590664936,
+      "task_spearman_test_originals": 0.8864111759655083
+    },
+    {
+      "concept_train": "originals",
+      "concept_C": 10.0,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.6500084173028513,
+      "concept_auc_test_originals": 0.9032534590664936,
+      "task_spearman_test_originals": 0.88643888592665
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 0.1,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.3496688012443737,
+      "concept_auc_test_originals": 0.9266431614375907,
+      "task_spearman_test_originals": 0.8939621403766197
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 0.1,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.3237797899191084,
+      "concept_auc_test_originals": 0.9266431614375907,
+      "task_spearman_test_originals": 0.896932648211009
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 0.1,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.25962762626612806,
+      "concept_auc_test_originals": 0.9266431614375907,
+      "task_spearman_test_originals": 0.8962454411746951
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 0.3,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.3345900371382361,
+      "concept_auc_test_originals": 0.9248429182254073,
+      "task_spearman_test_originals": 0.8939621403766197
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 0.3,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.3081705263005905,
+      "concept_auc_test_originals": 0.9248429182254073,
+      "task_spearman_test_originals": 0.896932648211009
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 0.3,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.3248578890420903,
+      "concept_auc_test_originals": 0.9248429182254073,
+      "task_spearman_test_originals": 0.8962454411746951
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 1.0,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.3227939225852808,
+      "concept_auc_test_originals": 0.9224396466735496,
+      "task_spearman_test_originals": 0.8939621403766197
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 1.0,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.32737807029054616,
+      "concept_auc_test_originals": 0.9224396466735496,
+      "task_spearman_test_originals": 0.896932648211009
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 1.0,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.4872413275454204,
+      "concept_auc_test_originals": 0.9224396466735496,
+      "task_spearman_test_originals": 0.8962454411746951
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 3.0,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.3598350438087568,
+      "concept_auc_test_originals": 0.9177467791988714,
+      "task_spearman_test_originals": 0.8939621403766197
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 3.0,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.4187469946395722,
+      "concept_auc_test_originals": 0.9177467791988714,
+      "task_spearman_test_originals": 0.896932648211009
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 3.0,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.636006268224499,
+      "concept_auc_test_originals": 0.9177467791988714,
+      "task_spearman_test_originals": 0.8962454411746951
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 10.0,
+      "rating_alpha": 0.1,
+      "n": 1412,
+      "kernel_share": 0.4528241359810455,
+      "concept_auc_test_originals": 0.910890236052976,
+      "task_spearman_test_originals": 0.8939621403766197
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 10.0,
+      "rating_alpha": 1.0,
+      "n": 1412,
+      "kernel_share": 0.5400901852142315,
+      "concept_auc_test_originals": 0.910890236052976,
+      "task_spearman_test_originals": 0.896932648211009
+    },
+    {
+      "concept_train": "all_train_rows",
+      "concept_C": 10.0,
+      "rating_alpha": 10.0,
+      "n": 1412,
+      "kernel_share": 0.7488050985927655,
+      "concept_auc_test_originals": 0.910890236052976,
+      "task_spearman_test_originals": 0.8962454411746951
+    }
+  ]
+}

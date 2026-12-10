@@ -1,0 +1,61 @@
+{
+  "cebab": {
+    "n_pairs": 8538,
+    "typology_counts": {
+      "negation": 1180,
+      "delete": 1884,
+      "insert": 2699,
+      "mixed": 1167,
+      "substitute_phrase": 1044,
+      "substitute_word": 237,
+      "antonym": 327
+    },
+    "typology_fraction": {
+      "negation": 0.13820566877488874,
+      "delete": 0.2206605762473647,
+      "insert": 0.3161161864605294,
+      "mixed": 0.13668306394940266,
+      "substitute_phrase": 0.12227687983134224,
+      "substitute_word": 0.02775825720309206,
+      "antonym": 0.03829936753338018
+    },
+    "negation_added": 785,
+    "negation_removed": 828,
+    "human_effect_counts": {
+      "2": 502,
+      "1": 1445,
+      "-1": 1608,
+      "0": 3848,
+      "-4": 159,
+      "-2": 596,
+      "-3": 120,
+      "3": 177,
+      "4": 83
+    }
+  },
+  "imdb_cad": {
+    "n_pairs": 2433,
+    "typology_counts": {
+      "substitute_word": 40,
+      "mixed": 2049,
+      "substitute_phrase": 307,
+      "antonym": 14,
+      "negation": 17,
+      "insert": 6
+    },
+    "typology_fraction": {
+      "substitute_word": 0.016440608302507192,
+      "mixed": 0.842170160295931,
+      "substitute_phrase": 0.12618166872174272,
+      "antonym": 0.005754212905877518,
+      "negation": 0.006987258528565557,
+      "insert": 0.002466091245376079
+    },
+    "negation_added": 707,
+    "negation_removed": 559,
+    "human_effect_counts": {
+      "1": 1211,
+      "-1": 1222
+    }
+  }
+}

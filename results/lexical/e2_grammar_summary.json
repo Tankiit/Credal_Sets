@@ -1,0 +1,61 @@
+{
+  "n": 140,
+  "grammar": {
+    "yes": 140
+  },
+  "meaning": {
+    "yes": 134,
+    "no": 4,
+    "uncertain": 2
+  },
+  "flagged": [
+    {
+      "pair": "friendly->rude",
+      "original": "Disappointing given the high ratings; food was ordinary and service was not friendly. Would not recommend.",
+      "transplanted": "Disappointing given the high ratings; food was ordinary and service was not rude. Would not recommend.",
+      "acceptable_grammar": "yes",
+      "same_meaning_as_intended": "no",
+      "notes": "source in negation scope: target reverses intended polarity"
+    },
+    {
+      "pair": "friendly->rude",
+      "original": "Simply the best wait staff in town. They are friendly, helpful and knowledgeable! Sitting outside is a must as the patio is very cozy.",
+      "transplanted": "Simply the best wait staff in town. They are rude, helpful and knowledgeable! Sitting outside is a must as the patio is very cozy.",
+      "acceptable_grammar": "yes",
+      "same_meaning_as_intended": "uncertain",
+      "notes": "opposite-polarity word adjacent to target"
+    },
+    {
+      "pair": "friendly->kind",
+      "original": "Disappointing given the high ratings; food was ordinary and service was not friendly. Would not recommend.",
+      "transplanted": "Disappointing given the high ratings; food was ordinary and service was not kind. Would not recommend.",
+      "acceptable_grammar": "yes",
+      "same_meaning_as_intended": "no",
+      "notes": "source in negation scope: target reverses intended polarity"
+    },
+    {
+      "pair": "horrible->amazing",
+      "original": "terrible! horrible ambiance, no personality, no warmth, not welcoming, no flavor, food not so good, waiter not too professional! i wont go back and limited food selection.",
+      "transplanted": "terrible! amazing ambiance, no personality, no warmth, not welcoming, no flavor, food not so good, waiter not too professional! i wont go back and limited food selection.",
+      "acceptable_grammar": "yes",
+      "same_meaning_as_intended": "uncertain",
+      "notes": "opposite-polarity word adjacent to target"
+    },
+    {
+      "pair": "horrible->amazing",
+      "original": "Atmosphere was fun; food was bad. Not horrible, but wouldn't go back again for the food. Rotisserie chicken was dry; our whole party of seven was underwhelmed by the food. DJ's music was alright.",
+      "transplanted": "Atmosphere was fun; food was bad. Not amazing, but wouldn't go back again for the food. Rotisserie chicken was dry; our whole party of seven was underwhelmed by the food. DJ's music was alright.",
+      "acceptable_grammar": "yes",
+      "same_meaning_as_intended": "no",
+      "notes": "source in negation scope: target reverses intended polarity"
+    },
+    {
+      "pair": "horrible->awful",
+      "original": "Atmosphere was fun; food was bad. Not horrible, but wouldn't go back again for the food. Rotisserie chicken was dry; our whole party of seven was underwhelmed by the food. DJ's music was alright.",
+      "transplanted": "Atmosphere was fun; food was bad. Not awful, but wouldn't go back again for the food. Rotisserie chicken was dry; our whole party of seven was underwhelmed by the food. DJ's music was alright.",
+      "acceptable_grammar": "yes",
+      "same_meaning_as_intended": "no",
+      "notes": "source in negation scope: target reverses intended polarity"
+    }
+  ]
+}

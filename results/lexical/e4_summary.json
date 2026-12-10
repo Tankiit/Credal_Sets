@@ -1,0 +1,258 @@
+{
+  "per_ladder": [
+    {
+      "aspect": "food",
+      "polarity": "neg",
+      "template_id": 0,
+      "n": 5,
+      "words": [
+        "poor",
+        "mediocre",
+        "awful",
+        "terrible",
+        "disgusting"
+      ],
+      "rho_probe_score": -0.3,
+      "rho_task_score": -0.8999999999999998,
+      "rho_offset_norm": -0.7999999999999999,
+      "rho_ker_norm": -0.7999999999999999,
+      "rho_probe_delta": -0.3,
+      "rho_task_delta": -0.8999999999999998
+    },
+    {
+      "aspect": "food",
+      "polarity": "neg",
+      "template_id": 1,
+      "n": 5,
+      "words": [
+        "poor",
+        "mediocre",
+        "awful",
+        "terrible",
+        "disgusting"
+      ],
+      "rho_probe_score": -0.7999999999999999,
+      "rho_task_score": -0.8999999999999998,
+      "rho_offset_norm": -0.6,
+      "rho_ker_norm": -0.6,
+      "rho_probe_delta": -0.7999999999999999,
+      "rho_task_delta": -0.8999999999999998
+    },
+    {
+      "aspect": "food",
+      "polarity": "pos",
+      "template_id": 0,
+      "n": 5,
+      "words": [
+        "good",
+        "great",
+        "excellent",
+        "amazing",
+        "perfect"
+      ],
+      "rho_probe_score": 0.0,
+      "rho_task_score": 0.3,
+      "rho_offset_norm": 0.7999999999999999,
+      "rho_ker_norm": 0.7999999999999999,
+      "rho_probe_delta": 0.0,
+      "rho_task_delta": 0.3
+    },
+    {
+      "aspect": "food",
+      "polarity": "pos",
+      "template_id": 1,
+      "n": 5,
+      "words": [
+        "good",
+        "great",
+        "excellent",
+        "amazing",
+        "perfect"
+      ],
+      "rho_probe_score": 0.49999999999999994,
+      "rho_task_score": 0.8999999999999998,
+      "rho_offset_norm": 0.8999999999999998,
+      "rho_ker_norm": 0.7999999999999999,
+      "rho_probe_delta": 0.49999999999999994,
+      "rho_task_delta": 0.8999999999999998
+    },
+    {
+      "aspect": "service",
+      "polarity": "neg",
+      "template_id": 0,
+      "n": 4,
+      "words": [
+        "poor",
+        "rude",
+        "awful",
+        "terrible"
+      ],
+      "rho_probe_score": 0.19999999999999998,
+      "rho_task_score": -0.39999999999999997,
+      "rho_offset_norm": 0.19999999999999998,
+      "rho_ker_norm": 0.19999999999999998,
+      "rho_probe_delta": 0.19999999999999998,
+      "rho_task_delta": -0.39999999999999997
+    },
+    {
+      "aspect": "service",
+      "polarity": "neg",
+      "template_id": 1,
+      "n": 4,
+      "words": [
+        "poor",
+        "rude",
+        "awful",
+        "terrible"
+      ],
+      "rho_probe_score": -0.39999999999999997,
+      "rho_task_score": -0.39999999999999997,
+      "rho_offset_norm": 0.39999999999999997,
+      "rho_ker_norm": 0.39999999999999997,
+      "rho_probe_delta": -0.39999999999999997,
+      "rho_task_delta": -0.39999999999999997
+    },
+    {
+      "aspect": "service",
+      "polarity": "pos",
+      "template_id": 0,
+      "n": 4,
+      "words": [
+        "good",
+        "great",
+        "excellent",
+        "outstanding"
+      ],
+      "rho_probe_score": 1.0,
+      "rho_task_score": 0.7999999999999999,
+      "rho_offset_norm": 1.0,
+      "rho_ker_norm": 1.0,
+      "rho_probe_delta": 1.0,
+      "rho_task_delta": 0.7999999999999999
+    },
+    {
+      "aspect": "service",
+      "polarity": "pos",
+      "template_id": 1,
+      "n": 4,
+      "words": [
+        "good",
+        "great",
+        "excellent",
+        "outstanding"
+      ],
+      "rho_probe_score": 1.0,
+      "rho_task_score": 1.0,
+      "rho_offset_norm": 1.0,
+      "rho_ker_norm": 1.0,
+      "rho_probe_delta": 1.0,
+      "rho_task_delta": 1.0
+    },
+    {
+      "aspect": "ambiance",
+      "polarity": "neg",
+      "template_id": 0,
+      "n": 4,
+      "words": [
+        "plain",
+        "cramped",
+        "unpleasant",
+        "awful"
+      ],
+      "rho_probe_score": -0.19999999999999998,
+      "rho_task_score": -0.6000000000000001,
+      "rho_offset_norm": 0.19999999999999998,
+      "rho_ker_norm": -0.39999999999999997,
+      "rho_probe_delta": -0.19999999999999998,
+      "rho_task_delta": -0.6000000000000001
+    },
+    {
+      "aspect": "ambiance",
+      "polarity": "neg",
+      "template_id": 1,
+      "n": 4,
+      "words": [
+        "plain",
+        "cramped",
+        "unpleasant",
+        "awful"
+      ],
+      "rho_probe_score": -0.19999999999999998,
+      "rho_task_score": -0.7999999999999999,
+      "rho_offset_norm": -0.7999999999999999,
+      "rho_ker_norm": -0.7999999999999999,
+      "rho_probe_delta": -0.19999999999999998,
+      "rho_task_delta": -0.7999999999999999
+    },
+    {
+      "aspect": "ambiance",
+      "polarity": "pos",
+      "template_id": 0,
+      "n": 4,
+      "words": [
+        "pleasant",
+        "nice",
+        "beautiful",
+        "stunning"
+      ],
+      "rho_probe_score": 1.0,
+      "rho_task_score": 0.6000000000000001,
+      "rho_offset_norm": 0.7999999999999999,
+      "rho_ker_norm": 0.7999999999999999,
+      "rho_probe_delta": 1.0,
+      "rho_task_delta": 0.6000000000000001
+    },
+    {
+      "aspect": "ambiance",
+      "polarity": "pos",
+      "template_id": 1,
+      "n": 4,
+      "words": [
+        "pleasant",
+        "nice",
+        "beautiful",
+        "stunning"
+      ],
+      "rho_probe_score": 1.0,
+      "rho_task_score": 0.7999999999999999,
+      "rho_offset_norm": 0.7999999999999999,
+      "rho_ker_norm": 0.7999999999999999,
+      "rho_probe_delta": 1.0,
+      "rho_task_delta": 0.7999999999999999
+    },
+    {
+      "aspect": "noise",
+      "polarity": "neg",
+      "template_id": 0,
+      "n": 3,
+      "words": [
+        "loud",
+        "very loud",
+        "deafening"
+      ],
+      "rho_probe_score": 1.0,
+      "rho_task_score": -0.5,
+      "rho_offset_norm": 1.0,
+      "rho_ker_norm": 1.0,
+      "rho_probe_delta": 1.0,
+      "rho_task_delta": -0.5
+    },
+    {
+      "aspect": "noise",
+      "polarity": "neg",
+      "template_id": 1,
+      "n": 3,
+      "words": [
+        "loud",
+        "very loud",
+        "deafening"
+      ],
+      "rho_probe_score": 1.0,
+      "rho_task_score": -0.5,
+      "rho_offset_norm": 1.0,
+      "rho_ker_norm": 1.0,
+      "rho_probe_delta": 1.0,
+      "rho_task_delta": -0.5
+    }
+  ]
+}
